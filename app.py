@@ -1,8 +1,10 @@
 import os
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 from functools import wraps
 
 app = Flask(__name__)
+CORS(app)
 
 API_KEY = os.environ.get("API_KEY", "mi-api-key-secreta-123")
 
