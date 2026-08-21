@@ -12,9 +12,24 @@ API REST con autenticación mediante API Key (anti-patrón de seguridad para fin
 
 ## Instalación
 
+### Opción 1: Docker (Recomendado)
+
 ```bash
 # Clonar repositorio
-git clone https://github.com/USUARIO/security-api.git
+git clone https://github.com/CalebAltaZa/security-api.git
+cd security-api
+
+# Ejecutar con Docker Compose
+docker compose up -d
+```
+
+La aplicación estará disponible en `http://localhost`
+
+### Opción 2: Instalación Manual
+
+```bash
+# Clonar repositorio
+git clone https://github.com/CalebAltaZa/security-api.git
 cd security-api
 
 # Crear entorno virtual
@@ -31,6 +46,14 @@ cp .env.example .env
 ```
 
 ## Ejecución
+
+### Con Docker
+
+```bash
+docker compose up -d
+```
+
+### Sin Docker
 
 ```bash
 python app.py
