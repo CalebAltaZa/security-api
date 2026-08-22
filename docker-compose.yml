@@ -2,24 +2,10 @@ services:
   backend:
     build: .
     container_name: security-api-backend
+    ports:
+      - "8080:5000"
     environment:
       - API_KEY=mi-api-key-secreta-123
-    expose:
-      - "5000"
-    networks:
-      - app-network
-    restart: unless-stopped
-
-  nginx:
-    image: nginx:alpine
-    container_name: security-api-nginx
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
-      - ../security-frontend:/usr/share/nginx/html:ro
-    depends_on:
-      - backend
     networks:
       - app-network
     restart: unless-stopped

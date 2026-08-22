@@ -23,7 +23,7 @@ cd security-api
 docker compose up -d
 ```
 
-La aplicación estará disponible en `http://localhost`
+La aplicación estará disponible en `http://localhost:8080`
 
 ### Opción 2: Instalación Manual
 
@@ -71,16 +71,16 @@ pytest tests/ -v
 
 ```bash
 # Health check
-curl http://localhost:5000/health
+curl http://localhost:8080/health
 
 # GET sin API key (401)
-curl http://localhost:5000/api/data
+curl http://localhost:8080/api/data
 
 # GET con API key correcta (200)
-curl -H "x-api-key: mi-api-key-secreta-123" http://localhost:5000/api/data
+curl -H "x-api-key: mi-api-key-secreta-123" http://localhost:8080/api/data
 
 # POST con API key correcta (200)
-curl -X POST -H "x-api-key: mi-api-key-secreta-123" http://localhost:5000/api/data
+curl -X POST -H "x-api-key: mi-api-key-secreta-123" http://localhost:8080/api/data
 ```
 
 ## Nota de Seguridad
